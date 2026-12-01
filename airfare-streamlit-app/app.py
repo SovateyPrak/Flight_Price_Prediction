@@ -84,7 +84,17 @@ if not BEST_MODEL_PATH.exists():
              "Google Drive (MIS545_airfare folder) and put it next to app.py.")
     st.stop()
 
-best_model = load_best_model()
+try:
+    best_model = load_best_model()
+except Exception as e:
+    import sys
+    import sklearn
+    import xgboost
+    st.error("Could not load best_model.joblib. This almost always means the package versions here differ from "
+             "the Colab runtime that saved the model (Python 3.13, scikit-learn 1.6.1, xgboost 3.4.1).\n\n"
+             f"This server has Python {sys.version.split()[0]}, scikit-learn {sklearn.__version__}, "
+             f"xgboost {xgboost.__version__}.\n\nError: {type(e).__name__}: {e}")
+    st.stop()
 pipeline = best_model["pipeline"]
 cats = categories(pipeline)
 route_distance = best_model.get("route_distance", {})

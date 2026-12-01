@@ -20,9 +20,9 @@ README.md
 
 In Google Drive, open `MyDrive/MIS545_airfare/`, download `best_model.joblib`, and put it in this folder next to `app.py`.
 
-## 2. Match package versions to Colab (important)
+## 2. Package versions (already set)
 
-The model was saved in Colab, and a saved scikit-learn/XGBoost model loads reliably only with the same versions. Run this in any Colab cell, then replace the contents of `requirements.txt` with what it prints:
+The model was saved in Colab, and a saved scikit-learn/XGBoost model loads only with the same versions. `requirements.txt` is already pinned to the Colab runtime that saved it: **Python 3.13**, scikit-learn 1.6.1, xgboost 3.4.1, numpy 2.4.6, pandas 2.2.3. If you retrain later in an updated Colab, re-check the versions with this cell and update `requirements.txt`:
 
 ```python
 import sklearn, xgboost, pandas, numpy, matplotlib, shap, joblib, streamlit, sys
@@ -59,7 +59,7 @@ GitHub accepts files up to 100 MB, so `best_model.joblib` can be committed norma
 1. Go to https://share.streamlit.io and sign in with GitHub.
 2. Click **Create app** → **Deploy a public app from GitHub**.
 3. Choose your repository, branch `main`, and main file `app.py`.
-4. Under **Advanced settings**, set the Python version to the one Colab printed in step 2.
+4. Under **Advanced settings**, set the Python version to **3.13** (the default, 3.14, cannot load the model). To change the version of an app that is already deployed, delete the app and deploy it again.
 5. Click **Deploy**. You get a public `https://<name>.streamlit.app` link.
 
 Every `git push` to `main` updates the app automatically.

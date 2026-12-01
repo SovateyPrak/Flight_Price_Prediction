@@ -1,8 +1,11 @@
+# Same versions as the Colab runtime that saved best_model.joblib (Python 3.13).
+# The saved model only loads with these exact scikit-learn / XGBoost versions.
+scikit-learn==1.6.1
+xgboost==3.4.1
+numpy==2.4.6
+pandas==2.2.3
+scipy==1.16.3
+matplotlib==3.10.0
+joblib==1.6.0
+shap==0.54.1
 streamlit
-scikit-learn
-xgboost
-pandas
-numpy
-matplotlib
-shap
-joblib
